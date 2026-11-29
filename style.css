@@ -3,6 +3,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Style+Script&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Style+Script&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Style+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Style+Script&display=swap');
 
 * {
     box-sizing: border-box;
@@ -22,15 +23,15 @@ img {
 #summary.row,
 #options-box.row,
 #dress-code-options.row {margin-inline: 0;}
-
+.separador{display: block; height: 30px;}
 .header {
     width: 100%;
     min-height: 4rem;
     background-color: #F9F7EB;
     color: #696d4b;
     /*padding: .2rem .2rem;*/
-    padding-left: .5rem;
-    padding-right: .5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
     
     /* Magia de CSS Grid para 3 columnas equilibradas */
     display: grid;
@@ -40,16 +41,23 @@ img {
 
 .header p,
 .header h1 {margin: 0;}
-.cabecera #header-content span{font-size: 26px; font-family: 'Cinzel', serif; color:#E4DED2}
-.cabecera #header-content h1{font-size: 50px; font-family: 'Cinzel', serif; color:#E4DED2}
-.cabecera #header-content p{color: #E4DED2; font-weight: 400; font-style: italic;}
-
+.cabecera #header-content span{font-size: 26.9px; font-family: 'Cinzel', serif; color:#CDBFA6;letter-spacing: 3.96px;}
+.cabecera #header-content h1{font-size: 80px; font-family: 'Cinzel', serif; color:#FFF}
+.cabecera #header-content p{color: #CDBFA6; font-weight: 400; font-style: italic; font-size: 30px; line-height: 36px; letter-spacing: 0.16px; font-family: "Cormorant Garamond", serif;}
+.ampersand{font-size: 80px !important ; font-family: 'Cinzel', serif; color:E4DED2}
 
 /* 1. Elementos a la izquierda */
 .header-left {
     display: flex;
     gap: 1.5rem;
     justify-self: start; /* Alinea a la izquierda */
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    line-height: 16.5px;
+    font-size: 11px;
+    font-weight: 400;
+    font-family: 'Montserrat', serif;    
+    
 }
 
 .header-left a {
@@ -72,22 +80,23 @@ img {
 .header-right {justify-self: end; /* Alinea a la derecha */}
 
 .btn-cta {
-    background-color: #545934;
-    font-size: 11px;
-    color: white;
-    border: none;
-    padding: 0.6rem 1.2rem;
-    border-radius: 30px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
+  font-family: 'Montserrat', serif;    
+  background-color: #545934;
+  font-size: 11px;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .btn-cta:hover {background-color: #2563eb;}
 
 .cabecera {
     font-family: 'Montserrat', serif;    
-    background-image: url('assets/img/header_background.png');
+    background-image: url('assets/img/cabecera.jpg');
     background-size: cover;
     background-position: center;
     text-align: center;
@@ -96,6 +105,8 @@ img {
     display: grid;
     align-items: center;
     justify-items: center;
+    padding-bottom: 2rem;
+    padding-top: 2rem;
 }
 
 .header .header-left{font-size: 11px; font-family: 'Montserrat', serif;}
@@ -114,20 +125,52 @@ img {
     font-size: 1.2rem;
     color: #333; */
     /*background-color: #FFF;*/
-    background-image: url('assets/img/countdown_bg.png');
+    background-image: url('assets/img/cuenta_atras.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    padding: 2.5% 2.5%;
+    padding: 2.5% 4%;
 }
 .countdown-box{
   background-color: rgba(255, 255, 255, 0.8);
   padding:2rem;
+  padding-top:4rem;
+  padding-bottom: 4rem;
 }
+
+.countdown-box {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.8);
+
+  background-image:
+    linear-gradient(#a99a83, #a99a83),
+    linear-gradient(#a99a83, #a99a83),
+    linear-gradient(#a99a83, #a99a83),
+    linear-gradient(#a99a83, #a99a83),
+    linear-gradient(#a99a83, #a99a83),
+    linear-gradient(#a99a83, #a99a83),
+    linear-gradient(#a99a83, #a99a83),
+    linear-gradient(#a99a83, #a99a83);
+
+  background-size:
+    26px 1px, 1px 26px,
+    26px 1px, 1px 26px,
+    26px 1px, 1px 26px,
+    26px 1px, 1px 26px;
+
+  background-position:
+    left 12px top 12px, left 12px top 12px,
+    right 12px top 12px, right 12px top 12px,
+    left 12px bottom 12px, left 12px bottom 12px,
+    right 12px bottom 12px, right 12px bottom 12px;
+
+  background-repeat: no-repeat;
+}
+
 .countdown-container .countdown-box .logo{margin-bottom: 1rem;}
 .countdown-container .countdown-box span{font-size: 18px; color: #8A7358; font-weight: 300; line-height: 60px; letter-spacing: 0.16px;}
-.countdown-container .countdown-box p{font-size: 8.6px; font-style: italic; font-weight: 300; line-height: 15.84px; letter-spacing: 2.96px;}
-.countdown-container .countdown-box .countdown-title{font-size: 8px; margin-bottom: 2rem; font-weight: 300; letter-spacing: 2.59px; line-height: 12.96px; color:#8A7358;}
+.countdown-container .countdown-box p{font-size: 21px; font-style: italic; font-weight: 300; line-height: 29px; letter-spacing: 0.16px; font-family: "Cormorant Garamond", serif; color:#2B2620}
+.countdown-container .countdown-box .countdown-title{font-size: 8px; margin-bottom: 2rem; font-weight: 300; letter-spacing: 2.59px; line-height: 12.96px; color:#8A7358; margin-top: 2rem;}
 .countdown-container .countdown-box .countdown-item{font-size: 1rem; height: 140px;}
 .countdown-container .countdown-box .countdown-item p{font-size: 10px;}
 .countdown-container .countdown-box span#days{font-size: 40px;}
@@ -153,7 +196,7 @@ gap: clamp(1rem, 2vw, 1rem);
   text-align: center;
 }
 
-/*.our-day-container{padding-top: 3rem;}*/
+.our-day-container{padding-top: 3rem;}
 .cronologic-box .our-day-container img{width: 90px;}
 .cronologic-box .our-day-container p{font-size: 8px; font-style: italic; padding-left: 1rem; padding-right: 1rem;} 
 .cronologic-box .our-day-container span{font-size: 9px;}
@@ -171,23 +214,24 @@ gap: clamp(1rem, 2vw, 1rem);
 .ceremony-box #basilica-img{
   width: 390px; 
   padding: 20px;
-  padding-top: 40px ;
+  padding-top: 3rem;
   padding-bottom: 40px;
 }
 .ceremony-box span{font-size: 9.6px; font-family: 'Cizel', Georgia, serif;font-weight: 300; line-height: 14.4px; letter-spacing: 2.69px; color:#8A7358}
-.ceremony-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px;  color: #6B6252; padding-left: 1.5rem; padding-right: 1.5rem;} 
+.ceremony-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px;  color: #6B6252; padding-left: 1.5rem; padding-right: 1.5rem;font-family: "Cormorant Garamond", serif;} 
 .ceremony-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; color: #2B2620; margin-top: 1rem; margin-bottom: 1rem;}
 .ceremony-box #escudo{width: 135px; margin-bottom: 1rem; margin-top: 1rem;}
 
 .dress-code-box{background-color:#FAF8EC; padding-top: 3rem;}
-.dress-code-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; margin-top: 1rem; margin-bottom: 1rem;}
-.dress-code-box h3{font-size: 13px; font-weight: 500; line-height: 14.4px; letter-spacing: 2.69px; margin-top: 1rem; margin-bottom: 1rem;}
-.dress-code-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px;  color: #6B6252; padding-left: 1rem; padding-right: 1rem;} 
+.dress-code-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; margin-top: 2rem; margin-bottom: 1rem;}
+.dress-code-box h3{font-size: 13px; font-weight: 500; line-height: 14.4px; letter-spacing: 2.69px; margin-top: 1rem; margin-bottom: 1rem; font-family: "Cinzel", serif;}
+.dress-code-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px;  color: #6B6252; padding-left: 1rem; padding-right: 1rem; font-family: "Cormorant Garamond", serif;} 
 .dress-code-box img#dress-code{width: 316px;}
 .dress-code-box #dress-code-options .icon img{width:45px}
 .dress-code-box #dress-code-options.row div.col-6 img.icon{width: 120px;}
 .dress-code-box .separador-corazon{display: block;width: auto;margin-inline: auto;}
 div#dress-code-options.row div.col-12.col-md-6 img.icon{width: 188px;}
+#dress-code-options{margin-top: 3rem;}
 
 .how-arrive-box{padding-right: 1rem; padding-top: 2rem ;}
 .how-arrive-box #options-box {
@@ -198,28 +242,27 @@ div#dress-code-options.row div.col-12.col-md-6 img.icon{width: 188px;}
 }
 .how-arrive-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; color:#2B2620; margin-top: 2rem; margin-bottom: 1rem;}
 .how-arrive-box h3{font-size: 13px; font-weight: 500; margin-top: 1rem; line-height: 14.4px; letter-spacing: 2.69px; font-family: 'Cizel', Georgia, serif;}
-.how-arrive-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; padding-left: 1rem; padding-right: 1rem; color: #6B6252; margin-top: 1rem; padding-bottom: 2rem;}
+.how-arrive-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; padding-left: 1rem; padding-right: 1rem; color: #6B6252; margin-top: 1rem; padding-bottom: 2rem; font-family: "Cormorant Garamond", serif;}
 /*.how-arrive-box #options-box p {padding-inline: 0.25rem;}*/
 .how-arrive-box #options-box img{width: 46px;}
 
-.our-estate-box img{width: 210px; padding-bottom: 2rem;}
-.our-estate-box{margin-bottom: 1rem; padding-left: 40px; padding-right: 40px; margin-top: 3rem;}
+.our-estate-box{margin-bottom: 1rem; padding-left: 40px; padding-right: 40px; /*margin-top: 3rem;*/ background-color: #FFF;}
 .our-estate-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; margin-top: 1rem; margin-bottom: 1rem;}
-.our-estate-box span{font-size: 9px; font-weight: 300; font-family: 'Cizel'; line-height: 14.4px; letter-spacing: 2.69px; color: #8A7358;}
-.our-estate-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; /*padding-left: 1rem; padding-right: 1rem;*/ color: #6B6252;}
-.our-estate-box img{width: 339px;}
+.our-estate-box span{font-size: 9px; font-weight: 300; font-family: 'Cizel'; line-height: 14.4px; letter-spacing: 2.69px; color: #8A7358; display: block; padding-top: 3rem;}
+.our-estate-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; /*padding-left: 1rem; padding-right: 1rem;*/ color: #6B6252; font-family: "Cormorant Garamond", serif;}
+.our-estate-box img{width: 390px; margin-top: 3rem; padding-bottom: 2rem;}
 
 .detail-box{background-color: #FFF; padding: 2rem;}
 .data-detail-box{border: solid #000 1px; padding: 40px 0px 43px 0px; border-radius: 8px;}
-.detail-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; color:#2B2620}
+.detail-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; color:#2B2620; margin-top: 1rem; margin-bottom: 1rem;}
 .detail-box span{font-size: 9px; font-weight: 300; font-family: 'Cizel'; line-height: 14.4px; letter-spacing: 2.69px; color: #8A7358;}
-.detail-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; padding-left: 1rem; padding-right: 1rem; color: #6B6252;}
+.detail-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; padding-left: 1rem; padding-right: 1rem; color: #6B6252; font-family: "Cormorant Garamond", serif;}
 .detail-box span#count-number{font-weight: 400; font-size: 17px; line-height: 29.44px; letter-spacing: -0.57px; color: #171717; font-family: "Plus Jakarta Sans", sans-serif; display: block; margin-top: 1rem;}
-.detail-box #signature{font-family: 'Cizel', Georgia, serif; font-size: 18px; font-weight: 400; line-height: 19.5px; letter-spacing: 0; color: #555935; font-style: normal; margin-top: 2rem;}
+.detail-box #signature{font-family: 'Cizel', Georgia, serif; font-size: 18px; font-weight: 400; line-height: 19.5px; letter-spacing: 0; color: #555935; font-style: normal; margin-top: 2rem; margin-bottom: 0;}
 
 footer{background-color: #555935; padding-bottom: 3rem; padding-left: 40px; padding-right: 40px;}
 footer p{color:#F8EDE3E5; font-size: 11.5px; line-height: 17.25px; letter-spacing: 3.45px; font-weight: 500;}
-footer span{color: #F8EDE3D9; font-size: 16px; font-weight: 400; font-style: italic; line-height: 24px; letter-spacing: 0.4px;}
+footer span{color: #F8EDE3D9; font-size: 16px; font-weight: 400; font-style: italic; line-height: 24px; letter-spacing: 0.4px; font-family: "Cormorant Garamond", serif;}
 footer img{width: 210px;}
 footer .logo img{width: 60px; padding-top: 1rem; padding-bottom: 1rem;}
 footer .initials{color: #FFF;  font-family: "Cinzel", serif; font-weight: 400; font-style: regular; font-size: 58px; line-height: 58px;letter-spacing: 4.64px; padding-top: 4rem; margin-bottom: 2rem;}

@@ -15,7 +15,11 @@
 
 .rsvp {
   background: var(--rsvp-bg);
-  padding: 3rem 0;
+  padding: 3rem 0 0 0;
+}
+#form-content{
+  padding-left: 2rem;
+  padding-right: 2rem;
 }
 
 /* ---------- Cabecera ---------- */
@@ -28,6 +32,7 @@
   letter-spacing: 2.69px;
   text-transform: uppercase;
   color: #8A7358;
+  text-align: start;
 }
 
 .rsvp-title {
@@ -50,6 +55,9 @@
   letter-spacing: 0;
   font-weight: 400;
   color: #2B2620;
+  text-align: start;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 /* ---------- Campos ---------- */
@@ -63,6 +71,7 @@
   line-height: 16px;
   letter-spacing: 0.3px;
   color: #111827;
+  text-align: start;
 }
 
 .rsvp-control {
@@ -135,6 +144,10 @@ textarea.rsvp-control {
 .rsvp-btn:focus-visible {
   outline: 2px solid var(--rsvp-accent);
   outline-offset: 3px;
+}
+
+#form-img-box{
+  padding: 0;
 }
 
 /* En móvil el botón ocupa todo el ancho (más fácil de pulsar) */

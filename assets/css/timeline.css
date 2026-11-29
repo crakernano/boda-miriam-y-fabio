@@ -109,6 +109,19 @@
   overflow-wrap: anywhere; /* evita desbordes en pantallas muy estrechas */
 }
 
+.timeline-address a{
+  margin: 0;
+  text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: 0.16px;
+  font-weight: 300;
+  color: var(--tl-muted);
+  overflow-wrap: anywhere; /* evita desbordes en pantallas muy estrechas */
+}
+
 /* Móviles muy pequeños (≤ 360px) */
 @media (max-width: 360px) {
   :root { --tl-icon-size: 100px; }
