@@ -107,6 +107,7 @@ img {
     justify-items: center;
     padding-bottom: 2rem;
     padding-top: 2rem;
+    width: 100%;
 }
 
 .header .header-left{font-size: 11px; font-family: 'Montserrat', serif;}
@@ -129,7 +130,11 @@ img {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    padding: 2.5% 4%;
+    /*padding: 2.5% 4%;*/
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    padding-left: 4%;
+    padding-right: 4%;
 }
 .countdown-box{
   background-color: rgba(255, 255, 255, 0.8);
@@ -196,7 +201,8 @@ gap: clamp(1rem, 2vw, 1rem);
   text-align: center;
 }
 
-.our-day-container{padding-top: 3rem;}
+.cronologic-box{background-color: #FFF;}
+.our-day-container{padding-top: 3rem; background-color: #FFF;}
 .cronologic-box .our-day-container img{width: 90px;}
 .cronologic-box .our-day-container p{font-size: 8px; font-style: italic; padding-left: 1rem; padding-right: 1rem;} 
 .cronologic-box .our-day-container span{font-size: 9px;}
@@ -246,7 +252,7 @@ div#dress-code-options.row div.col-12.col-md-6 img.icon{width: 188px;}
 /*.how-arrive-box #options-box p {padding-inline: 0.25rem;}*/
 .how-arrive-box #options-box img{width: 46px;}
 
-.our-estate-box{margin-bottom: 1rem; padding-left: 40px; padding-right: 40px; /*margin-top: 3rem;*/ background-color: #FFF;}
+.our-estate-box{/*margin-bottom: 1rem;*/ padding-left: 40px; padding-right: 40px; /*margin-top: 3rem;*/ background-color: #FFF;}
 .our-estate-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; margin-top: 1rem; margin-bottom: 1rem;}
 .our-estate-box span{font-size: 9px; font-weight: 300; font-family: 'Cizel'; line-height: 14.4px; letter-spacing: 2.69px; color: #8A7358; display: block; padding-top: 3rem;}
 .our-estate-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; /*padding-left: 1rem; padding-right: 1rem;*/ color: #6B6252; font-family: "Cormorant Garamond", serif;}
