@@ -10,6 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Inyectar versión y fecha en los archivos HTML
+        run: |
+          PR_SHA="${{ github.event.pull_request.head.sha }}"
+          SHORT_SHA=${PR_SHA::7}
+          DEPLOY_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          find . -name "*.html" -not -path '*/.*' -exec sed -i "s/__APP_VERSION__/$SHORT_SHA/g; s/__DEPLOY_DATE__/$DEPLOY_DATE/g" {} +
+
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
