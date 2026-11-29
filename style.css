@@ -216,6 +216,20 @@ gap: clamp(1rem, 2vw, 1rem);
   color: #6F7D5F;
 }
 
+.cronologic-box{background-color: #FFF; padding-top: 1rem; margin-bottom: 3rem;}
+.cronologic-box img{width: 90px;}
+.cronologic-box p{font-size: 8px; font-style: italic; padding-left: 1rem; padding-right: 1rem;} 
+.cronologic-box span{font-size: 9px;}
+.cronologic-box h2{
+  font-family: 'Cinzel';
+  font-size: 15px; 
+  font-weight: 300; 
+  line-height: 13.44px; 
+  letter-spacing: 2.69px; 
+  margin-top: 2rem; 
+  color: #6F7D5F;
+}
+
 .ceremony-box, .how-arrive-box{background-color:#FAF8EC}
 .ceremony-box #basilica-img{
   width: 390px; 
