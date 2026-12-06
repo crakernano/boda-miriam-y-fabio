@@ -11,6 +11,10 @@
     padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Cinzel', serif;
 }
@@ -80,6 +84,7 @@ img {
 .header-right {justify-self: end; /* Alinea a la derecha */}
 
 .btn-cta {
+  display: inline-block;
   font-family: 'Montserrat', serif;    
   background-color: #545934;
   font-size: 11px;
@@ -89,6 +94,7 @@ img {
   border-radius: 30px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
   transition: background-color 0.2s;
 }
 
