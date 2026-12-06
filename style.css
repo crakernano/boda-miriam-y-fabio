@@ -183,7 +183,7 @@ img {
 .countdown-container .countdown-box p{font-size: 21px; font-style: italic; font-weight: 300; line-height: 29px; letter-spacing: 0.16px; font-family: "Cormorant Garamond", serif; color:#2B2620}
 .countdown-container .countdown-box .countdown-title{font-size: 8px; margin-bottom: 2rem; font-weight: 300; letter-spacing: 2.59px; line-height: 12.96px; color:#8A7358; margin-top: 2rem;}
 .countdown-container .countdown-box .countdown-item{font-size: 1rem; height: 140px;}
-.countdown-container .countdown-box .countdown-item p{font-size: 10px;}
+.countdown-container .countdown-box .countdown-item p{font-size: 14px;}
 .countdown-container .countdown-box span#days{font-size: 40px;}
 .countdown-container .countdown-box span#hours{font-size: 40px;}
 .countdown-container .countdown-box span#minutes{font-size: 40px;}
@@ -251,11 +251,11 @@ gap: clamp(1rem, 2vw, 1rem);
 .dress-code-box{background-color:#FAF8EC; padding-top: 3rem;}
 .dress-code-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; margin-top: 2rem; margin-bottom: 1rem;}
 .dress-code-box h3{font-size: 13px; font-weight: 500; line-height: 14.4px; letter-spacing: 2.69px; margin-top: 1rem; margin-bottom: 1rem; font-family: "Cinzel", serif;}
-.dress-code-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px;  color: #6B6252; padding-left: 1rem; padding-right: 1rem; font-family: "Cormorant Garamond", serif;} 
+.dress-code-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px;  color: #6B6252; padding-left: 1rem; padding-right: 1rem; font-family: "Cormorant Garamond", serif; padding-bottom: 2rem;} 
 .dress-code-box img#dress-code{width: 316px;}
 .dress-code-box #dress-code-options .icon img{width:45px}
 .dress-code-box #dress-code-options.row div.col-6 img.icon{width: 120px;}
-.dress-code-box .separador-corazon{display: block;width: auto;margin-inline: auto;}
+.dress-code-box .separador-corazon{display: block;width: auto;margin-inline: auto; margin-top: 2rem; margin-bottom: 2rem;}
 div#dress-code-options.row div.col-12.col-md-6 img.icon{width: 188px;}
 #dress-code-options{margin-top: 3rem;}
 
@@ -276,9 +276,9 @@ div#dress-code-options.row div.col-12.col-md-6 img.icon{width: 188px;}
 .our-estate-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; margin-top: 1rem; margin-bottom: 1rem;}
 .our-estate-box span{font-size: 9px; font-weight: 300; font-family: 'Cizel'; line-height: 14.4px; letter-spacing: 2.69px; color: #8A7358; display: block; padding-top: 3rem;}
 .our-estate-box p{font-size: 18px; font-style: italic; font-weight: 300; line-height: 28px; letter-spacing: 0.16px; /*padding-left: 1rem; padding-right: 1rem;*/ color: #6B6252; font-family: "Cormorant Garamond", serif;}
-.our-estate-box img{width: 390px; margin-top: 3rem; padding-bottom: 2rem;}
+.our-estate-box img{width: 390px; margin-top: 3rem; padding-bottom: 3rem;}
 
-.detail-box{background-color: #FFF; padding: 2rem;}
+.detail-box{background-color: #FFF; padding: 2rem; padding-top: 3rem; padding-bottom: 3rem;}
 .data-detail-box{border: solid #000 1px; padding: 40px 0px 43px 0px; border-radius: 8px;}
 .detail-box h2{font-size: 20px; font-family: 'Cizel', Georgia, serif; font-weight: 500; line-height: 28px; letter-spacing: 1px; color:#2B2620; margin-top: 1rem; margin-bottom: 1rem;}
 .detail-box span{font-size: 9px; font-weight: 300; font-family: 'Cizel'; line-height: 14.4px; letter-spacing: 2.69px; color: #8A7358;}
