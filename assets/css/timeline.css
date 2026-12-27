@@ -1,115 +1,98 @@
 /* ==========================================================
-   EJE CRONOLÓGICO - mobile first
-   Requiere Bootstrap 5 (solo se usa .container en el HTML)
+   "NUESTRO DÍA" - eje cronológico (versión 2) - mobile first
+   Solo HTML + CSS. No depende de Bootstrap ni de JavaScript.
+   Todas las clases llevan el prefijo .dia- para no chocar con
+   otros estilos de la web (ni con la versión anterior).
    ========================================================== */
 
 :root {
-  --tl-line: #9c9c8a;          /* color de la línea central */
-  --tl-text: #2b2b2b;          /* hora y título */
-  --tl-muted: #8a8a7a;         /* dirección */
-  --tl-heart-fill: #c98d96;    /* relleno del corazón */
-  --tl-heart-stroke: #7a4a52;  /* borde del corazón */
-  --tl-gap: 0.75rem;           /* separación entre texto y línea */
-  --tl-icon-size: 120px;       /* tamaño de la ilustración (móvil) */
-  --tl-heart-w: 26px;
-  --tl-heart-h: 24px;
+  --dia-line: #8a8a7a;           /* línea vertical */
+  --dia-text: #2b2b2b;           /* horas y títulos */
+  --dia-muted: #8a8a7a;          /* direcciones y cabecera */
+  --dia-icon: clamp(96px, 34vw, 150px);       /* iconos del zigzag */
+  --dia-icon-hito: clamp(110px, 40vw, 170px); /* icono del primer hito */
+  --dia-heart-w: 26px;
+  --dia-heart-h: 24px;
+  --dia-heart: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'><path d='M13 22C5 15 1.5 11.5 1.5 7.2 1.5 4 4 1.5 7.2 1.5c2.3 0 4.5 1.3 5.8 3.4 1.3-2.1 3.5-3.4 5.8-3.4 3.2 0 5.7 2.5 5.7 5.7C24.5 11.5 21 15 13 22z' fill='%23c98d96' stroke='%237a4a52' stroke-width='1.6' stroke-linejoin='round'/></svg>");
 }
-#timeline{background-color: #FFF;}
-.timeline {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  list-style: none;
+
+.dia {
+  background-color: #FFF;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 1rem 0 2rem;
-  max-width: 760px;
-}
-
-/* Línea vertical central */
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: var(--tl-line);
-  transform: translateX(-50%);
-}
-
-/* ---------- Elemento ---------- */
-.timeline-item {
-  position: relative;
-  width: 50%;
-  padding: 0 var(--tl-gap) 2rem;
+  padding: 1.5rem 1rem 2rem;
   text-align: center;
+  overflow-x: hidden; /* seguridad: nunca scroll horizontal */
 }
 
-/* Izquierda / derecha */
-.timeline-item--left  { align-self: flex-start; }
-.timeline-item--right { align-self: flex-end; }
-
-/* Efecto escalonado: los de la derecha suben para intercalarse */
-.timeline-item--right { margin-top: -3.5rem; }
-.timeline-item--right:first-child { margin-top: 0; }
-
-/* Corazón sobre la línea */
-.timeline-item::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--tl-icon-size) + 0.5rem);
-  width: var(--tl-heart-w);
-  height: var(--tl-heart-h);
-  background: no-repeat center / contain
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'><path d='M13 22C5 15 1.5 11.5 1.5 7.2 1.5 4 4 1.5 7.2 1.5c2.3 0 4.5 1.3 5.8 3.4 1.3-2.1 3.5-3.4 5.8-3.4 3.200 0 5.700 2.500 5.700 5.700C24.500 11.500 21 15 13 22z' fill='%23c98d96' stroke='%237a4a52' stroke-width='1.6' stroke-linejoin='round'/></svg>");
-  z-index: 2;
-}
-.timeline-item--left::after  { right: calc(var(--tl-heart-w) / -2); }
-.timeline-item--right::after { left:  calc(var(--tl-heart-w) / -2); }
-
-/* ---------- Contenido ---------- */
-.timeline-icon {
+/* ---------- Cabecera ---------- */
+.dia-ornamento {
   display: block;
-  width: var(--tl-icon-size);
+  width: clamp(120px, 42vw, 180px);
+  height: auto;
+  margin: 0 auto 0.75rem;
+}
+
+.dia-cabecera-titulo {
+  margin: 0 0 2.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dia-muted);
+}
+
+/* ---------- Hitos con hora (arriba, centrados) ---------- */
+.dia-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dia-hito {
+  padding: 0 0.5rem;
+}
+
+.dia-icono {
+  display: block;
+  width: var(--dia-icon-hito);
   max-width: 100%;
   height: auto;
-  margin: 0 auto 0.5rem;
+  margin: 0 auto 0.75rem;
 }
 
-.timeline-time {
+.dia-hora {
+  margin: 0 0 0.6rem;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--dia-text);
+}
+
+.dia-titulo {
   margin: 0 0 0.5rem;
-  font-family: "Cinzel", system-ui, sans-serif;
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: 1px;
-  color: var(--tl-text);
-}
-
-.timeline-title {
-  margin: 0 0 0.35rem;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
-  font-size: 16px;
-  line-height: 28px;
-  letter-spacing: 1px;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1.25;
-  color: var(--tl-text);
+  line-height: 1.3;
+  color: var(--dia-text);
 }
 
-.timeline-address {
+.dia-direccion {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
-  font-size: 16px;
-  line-height: 28px;
-  letter-spacing: 0.16px;
-  font-weight: 300;
-  color: var(--tl-muted);
-  overflow-wrap: anywhere; /* evita desbordes en pantallas muy estrechas */
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--dia-muted);
+  overflow-wrap: anywhere;
 }
 
-.timeline-address a{
+.dia-direccion a{
   margin: 0;
   text-decoration: none;
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -122,24 +105,107 @@
   overflow-wrap: anywhere; /* evita desbordes en pantallas muy estrechas */
 }
 
-/* Móviles muy pequeños (≤ 360px) */
-@media (max-width: 360px) {
-  :root { --tl-icon-size: 100px; }
-  .timeline-item { padding-bottom: 1.5rem; }
-  .timeline-item--right { margin-top: -2.5rem; }
+/* Conector corto con corazón (entre iglesia y traslado) */
+.dia-hito--corazon::after {
+  content: "";
+  display: block;
+  width: var(--dia-heart-w);
+  height: 5rem;
+  margin: 1.25rem auto 1.5rem;
+  background:
+    var(--dia-heart) center / var(--dia-heart-w) var(--dia-heart-h) no-repeat,
+    linear-gradient(var(--dia-line), var(--dia-line)) center / 1px 100% no-repeat;
 }
 
-/* ---------- Tablet y escritorio ---------- */
+/* Conector sin corazón: enlaza con la línea larga del zigzag */
+.dia-hito--puente::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 2rem;
+  margin: 1.5rem auto 0;
+  background: var(--dia-line);
+}
+
+/* ---------- Zigzag (abajo) ---------- */
+.dia-zigzag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 1.5rem 0 2rem;
+}
+
+/* Línea vertical central (continúa la del hito anterior) */
+.dia-zigzag::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--dia-line);
+  transform: translateX(-50%);
+}
+
+.dia-paso {
+  position: relative;
+  width: 50%;
+  padding: 0 0.5rem 1.5rem;
+}
+
+.dia-paso--izq { align-self: flex-start; }
+.dia-paso--der { align-self: flex-end; }
+
+/* Pequeño solape vertical entre pasos, como en el diseño */
+.dia-paso + .dia-paso { margin-top: -1rem; }
+
+.dia-paso .dia-icono {
+  width: var(--dia-icon);
+  margin-bottom: 0.5rem;
+}
+
+.dia-paso-titulo {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--dia-text);
+}
+
+/* Corazón sobre la línea, a la altura del icono */
+.dia-paso::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--dia-icon) / 2);
+  width: var(--dia-heart-w);
+  height: var(--dia-heart-h);
+  background: var(--dia-heart) center / contain no-repeat;
+  z-index: 1;
+}
+.dia-paso--izq::after { right: calc(var(--dia-heart-w) / -2); }
+.dia-paso--der::after { left:  calc(var(--dia-heart-w) / -2); }
+
+/* ---------- Móviles muy pequeños ---------- */
+@media (max-width: 360px) {
+  .dia { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .dia-paso-titulo { font-size: 0.8rem; }
+}
+
+/* ---------- Tablet / escritorio ---------- */
 @media (min-width: 768px) {
   :root {
-    --tl-icon-size: 170px;
-    --tl-gap: 2rem;
-    --tl-heart-w: 30px;
-    --tl-heart-h: 28px;
+    --dia-icon: 160px;
+    --dia-icon-hito: 180px;
   }
-  .timeline-item { padding-bottom: 3rem; }
-  .timeline-item--right { margin-top: -5rem; }
-  .timeline-time    { font-size: 0.95rem; }
-  .timeline-title   { font-size: 1.05rem; }
-  .timeline-address { font-size: 0.85rem; }
+  .dia { padding-top: 3rem; }
+  .dia-cabecera-titulo { font-size: 0.95rem; }
+  .dia-hora { font-size: 1.1rem; }
+  .dia-titulo { font-size: 1.15rem; }
+  .dia-direccion { font-size: 0.95rem; }
+  .dia-paso-titulo { font-size: 1.05rem; }
 }
