@@ -100,7 +100,7 @@
 .sobre__sello img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 5px rgb(70 60 30 / .35)); }
 
 body.sobre-cerrado { overflow: hidden; }
-.sobre__texto{color: black;}
+.sobre__texto{color: #FFF;}
 @media (prefers-reduced-motion: reduce) {
   .sobre { --sello-t: .01s; --abrir-t: .01s; }
 }
@@ -127,11 +127,11 @@ body.sobre-cerrado { overflow: hidden; }
   <span class="sobre__solapa sobre__solapa--der"><span class="sobre__papel"></span></span>
   <span class="sobre__solapa sobre__solapa--abajo">
     <span class="sobre__papel"></span>
-    <span class="sobre__texto sobre__texto--pie">Tenemos una noticia…</span>
+    <span class="sobre__texto sobre__texto--pie">Toca el sobre para abrir</span>
   </span>
   <span class="sobre__solapa sobre__solapa--arriba">
     <span class="sobre__papel"></span>
-    <span class="sobre__texto sobre__texto--titulo">Toca el sobre para abrir</span>
+    <span class="sobre__texto sobre__texto--titulo">Tenemos una noticia...</span>
   </span>
   <span class="sobre__sello">
     
@@ -181,13 +181,14 @@ body.sobre-cerrado { overflow: hidden; }
     </div>
     <div class="col-4">
       <p>Lugar</p>
-      <span>Basílica <br class="summary-responsive-break">María Auxiliadora</span>
+      <!-- <span>Basílica <br class="summary-responsive-break">María Auxiliadora</span> -->
+      <span><span class="summary-copy summary-desktop">Basílica María Auxiliadora</span><span class="summary-copy summary-responsive">Basílica María Auxiliadora</span></span>
     </div>
     <div class="col-4">
-      <p>Confirma asistencia</p>
+      <p>Confirmar asistencia</p>
       <span><span class="summary-copy summary-desktop">Antes del XXX/XXX</span><span class="summary-copy summary-responsive">Antes del 2027</span></span>
     </div>
-    <a class="btn-cta" id="btn-cta-summary" href="#confirmacion">Confirmar</a>
+    <a class="btn-cta" id="btn-cta-summary" href="#confirmacion">Confirmar</a>     
   </div><!-- Fin de #summary -->
 
   <div class="countdown-container">
@@ -700,7 +701,7 @@ FORMULARIO DE CONFIRMACIÓN -->
     <footer>
       <div class="logo"><img src="assets/img/sello_blanco.png" alt="Logo"></div>
       <!-- <div class="initials">M&F</div> -->
-      <p>22 MAYO 2027 · MADRID</p>
+      <p>Miriam y Fabio · MADRID</p>
       <span>Con todo nuestro cariño, para quienes hacen nuestra vida más bonita.</span>
     </footer>
 

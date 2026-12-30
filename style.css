@@ -376,7 +376,7 @@ footer .initials{color: #FFF;  font-family: "Cinzel", serif; font-weight: 400; f
     width: 100%;
     margin-top: 3rem;
     margin-bottom: 3rem;
-    padding: 1.5rem;
+    padding: 1.1rem;
     border-radius: 999px;
     font-size: 1rem;
     letter-spacing: 0.25em;
@@ -389,7 +389,8 @@ footer .initials{color: #FFF;  font-family: "Cinzel", serif; font-weight: 400; f
 }
 
 @media (max-width: 599.98px) {
-  #summary.row {width: calc(100% - 2rem);}
+  /* #summary.row {width: calc(100% - 2rem);} */
+  #summary.row {width: calc(100%); padding-left: 2rem; padding-right: 2rem;}
 }
 
 @media (min-width: 600px) {

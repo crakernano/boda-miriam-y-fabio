@@ -41,6 +41,7 @@
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--rsvp-eyebrow);
+  text-align: start;
 }
 
 .rsvp-title {
@@ -52,12 +53,14 @@
   letter-spacing: 0.02em;
   font-variant: small-caps;
   color: var(--rsvp-text);
+  text-align: start;
 }
 
 .rsvp-lead {
   margin: 0 0 2rem;
   font-size: 0.85rem;
   line-height: 1.5;
+  text-align: start;
 }
 
 /* ---------- Bloques ---------- */
@@ -82,11 +85,16 @@
   width: 100%;
   margin: 0 0 0.9rem;
   padding: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 600;
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
+  /* font-family: "Cormorant Garamond", Georgia, serif; */
+  font-family: 'Cinzel', serif;
+  font-weight: 400;
+  font-size: 18.2px;
+  line-height: 22.8px;
+  letter-spacing: 0;
+  vertical-align: middle;
   font-variant: small-caps;
+  text-align: start;
+  color: #2B2620;
 }
 
 /* Preguntas y etiquetas de campo */
@@ -97,9 +105,14 @@
   width: 100%;
   margin: 0 0 0.35rem;
   padding: 0;
-  font-weight: 600;
-  font-size: 0.72rem;
-  line-height: 1.4;
+  font-weight: 700;
+  vertical-align: middle;
+  /* font-size: 0.72rem; */
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  text-align: start;
+  color: #383834;
 }
 
 /* ---------- Campos de texto ---------- */
@@ -122,7 +135,7 @@
   appearance: none;
 }
 
-.rsvp-control::placeholder { color: var(--rsvp-muted); opacity: 1; }
+.rsvp-control::placeholder { color: var(--rsvp-muted); opacity: 1; font-size: 14px;}
 
 .rsvp-control:focus {
   outline: none;
@@ -145,7 +158,8 @@
   position: relative;
   display: block;
   padding: 0.55rem 0 0.55rem 1.25rem;
-  font-size: 0.8rem;
+  /* font-size: 0.8rem; */
+  font-size: 14px;
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
@@ -253,7 +267,8 @@
 .rsvp-valor {
   min-width: 1.5rem;
   text-align: center;
-  font-size: 0.85rem;
+  /* font-size: 0.85rem; */
+  font-size: 16px;
 }
 
 /* Foco de teclado sobre el selector */
