@@ -11,83 +11,99 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { font-family: Georgia, serif; background: #f6efe6; }
+  /* ===== SOBRE ===== */
+  
+.sobre {
+  --papel: #dedecb;
+  --sello-t: .35s;   /* desvanecer el sello */
+  --abrir-t: 1.1s;   /* abrir las solapas */
+  position: fixed; inset: 0; z-index: 2000;   /* por encima de Bootstrap */
+  overflow: hidden; cursor: pointer;
+  border: 0; padding: 0; margin: 0; width: 100%; height: 100%;
+  background: transparent; color: #7d806a;
+  font-family: "Bodoni Moda", Georgia, serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.sobre__solapa {
+  position: absolute; inset: 0;
+  transition: transform var(--abrir-t) cubic-bezier(.65, 0, .35, 1) var(--sello-t);
+  /* la sombra va en el padre: clip-path recortaría una sombra propia */
+  filter: drop-shadow(0 0 5px rgb(60 60 40 / .22));
+}
+.sobre__papel {
+  position: absolute; inset: 0;
+  background-color: var(--papel);
+  /* grano del papel */
+  /*background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");*/
+  background-image: url("assets/img/fondo-sobre.webp");
+}
+/* Triángulos con bordes a 45° que se juntan en el centro */
+.sobre__solapa--arriba .sobre__papel {
+  clip-path: polygon(calc(50% - 100vmax) calc(50% - 100vmax), calc(50% + 100vmax) calc(50% - 100vmax), 50% 50%);
+}
+.sobre__solapa--abajo .sobre__papel {
+  clip-path: polygon(50% 50%, calc(50% + 100vmax) calc(50% + 100vmax), calc(50% - 100vmax) calc(50% + 100vmax));
+  filter: brightness(1.02);
+}
+.sobre__solapa--izq .sobre__papel {
+  clip-path: polygon(calc(50% - 100vmax) calc(50% - 100vmax), 50% 50%, calc(50% - 100vmax) calc(50% + 100vmax));
+  filter: brightness(.975);
+}
+.sobre__solapa--der .sobre__papel {
+  clip-path: polygon(calc(50% + 100vmax) calc(50% - 100vmax), calc(50% + 100vmax) calc(50% + 100vmax), 50% 50%);
+  filter: brightness(.975);
+}
+/* .sobre__solapa--arriba .sobre__papel { background-image: url("assets/img/solapa.webp"); }
+.sobre__solapa--abajo  .sobre__papel { background-image: url("assets/img/fondo-sobre.webp"); }
+.sobre__solapa--izq    .sobre__papel,
+.sobre__solapa--der    .sobre__papel { background-image: url("assets/img/lateral-izquierdo.webp");} */
 
-  /* ---------- PANTALLA DEL SOBRE ---------- */
-  #intro {
-    position: fixed; inset: 0; z-index: 10;
-    display: grid; place-items: center;
-    background: #e9dcc9;
-    transition: opacity .8s ease, visibility .8s;
-  }
-  #intro.fuera { opacity: 0; visibility: hidden; }
+.sobre__texto {
+  position: absolute; left: 0; right: 0; text-align: center; padding: 0 1rem;
+}
+.sobre__texto--titulo {
+  top: 9%; font-size: clamp(.9rem, 4vw, 1.6rem);
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.sobre__texto--pie {
+  bottom: 9%; font-family: "Dancing Script", cursive; font-size: 1.3rem;
+}
 
-  .escena { perspective: 1200px; }
+/* Sello de cera */
+.sobre__sello {
+  position: absolute; left: 50%; top: 50%;
+  width: 88px; height: 88px; translate: -50% -50%;
+  display: grid; place-items: center;
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #f3ead6, #d9c9a8 75%);
+  box-shadow: 0 3px 8px rgb(70 60 30 / .35), inset 0 0 4px #fff8;
+  transition: opacity var(--sello-t), scale var(--sello-t);
+}
+.sobre__sello::before {            /* aro interior en relieve */
+  content: ""; position: absolute; inset: 12px; border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgb(90 70 30 / .28), 0 1px 1px #fff9;
+}
+.sobre__sello svg { width: 34px; height: 44px; position: relative; }
+.sobre:hover .sobre__sello { scale: 1.07; }
+.sobre:focus-visible .sobre__sello { outline: 3px solid #6f7550; outline-offset: 5px; }
 
-  .sobre {
-    position: relative;
-    width: min(80vw, 420px);
-    aspect-ratio: 3 / 2;
-    cursor: pointer;
-    transition: transform 1s ease;
-  }
+/* ===== ESTADO ABIERTO ===== */
+.sobre.abierto { pointer-events: none; }
+.sobre.abierto .sobre__sello { opacity: 0; scale: .9; }
+.sobre.abierto .sobre__solapa--arriba { transform: translateY(-52%); }
+.sobre.abierto .sobre__solapa--abajo  { transform: translateY(52%); }
+.sobre.abierto .sobre__solapa--izq    { transform: translateX(-52%); }
+.sobre.abierto .sobre__solapa--der    { transform: translateX(52%); }
 
-  /* fondo del sobre */
-  .sobre .trasera {
-    position: absolute; inset: 0;
-    background: #d9c3a5; border-radius: 4px;
-  }
+.sobre__sello { background: none; box-shadow: none; }
+.sobre__sello::before { display: none; }
+.sobre__sello img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 5px rgb(70 60 30 / .35)); }
 
-  /* carta interior */
-  .sobre .carta {
-    position: absolute; left: 6%; right: 6%; top: 6%; bottom: 6%;
-    background: #fffdf8;
-    display: grid; place-items: center; text-align: center;
-    padding: 1rem;
-    transition: transform .9s ease .5s;
-    z-index: 2;
-  }
-
-  /* parte delantera (triángulos laterales e inferior) */
-  .sobre .frontal {
-    position: absolute; inset: 0; z-index: 3;
-    /*background: #e4cfb0;*/
-    background-image: url('assets/img/fondo-sobre.webp');
-    background-size: cover;
-    background-position-y: 50px;
-    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
-    border-radius: 4px;
-  }
-
-  /* solapa */
-  .sobre .solapa {
-    position: absolute; left: 0; right: 0; top: 0; height: 55%;
-    background: #cfb590;
-    background-image: url('assets/img/solapa.webp');
-    background-size: cover;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform-origin: top;
-    transition: transform .6s ease, z-index 0s .3s;
-    z-index: 4;
-  }
-
-  /* sello */
-  .sobre .sello {
-    position: absolute; left: 50%; top: 55%;
-    width: 56px; height: 56px; margin: -28px 0 0 -28px;
-    border-radius: 50%; background: #8c2f39; color: #fff;
-    display: grid; place-items: center; font-size: 1.1rem;
-    z-index: 5; transition: opacity .3s;
-  }
-
-  .aviso { margin-top: 2rem; text-align: center; color: #6b5a45;
-           letter-spacing: .1em; font-size: .9rem; }
-
-  /* ---------- ESTADO ABIERTO ---------- */
-  .sobre.abierto .solapa { transform: rotateX(180deg); z-index: 1; }
-  .sobre.abierto .sello  { opacity: 0; }
-  .sobre.abierto .carta  { transform: translateY(-45%); }
-  .sobre.zoom            { transform: scale(2.5); }
-
+body.sobre-cerrado { overflow: hidden; }
+.sobre__texto{color: black;}
+@media (prefers-reduced-motion: reduce) {
+  .sobre { --sello-t: .01s; --abrir-t: .01s; }
+}
   /* ---------- CONTENIDO REAL DE LA WEB ---------- */
   main { 
     min-height: 100vh; 
@@ -98,30 +114,38 @@
   }
   body.bloqueado { overflow: hidden; }
 </style>
+<noscript><style>.sobre { display: none; } body.sobre-cerrado { overflow: auto; }</style></noscript>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assets/css/timeline.css">
 <link rel="stylesheet" href="assets/css/form.css">
 </head>
-<body class="bloqueado">
+<body class="sobre-cerrado">
 
-<div id="intro">
-  <div>
-    <div class="escena">
-      <div class="sobre" id="sobre" role="button" tabindex="0"
-           aria-label="Abrir invitación">
-        <div class="trasera"></div>
-        <div class="carta"><p>Miriam &amp; Fabio</p></div>
-        <div class="frontal"></div>
-        <div class="solapa"></div>
-        <!-- <div class="sello">M&amp;F</div> -->
-        <div class="sello"><img src="assets/img/sello.webp" alt="Sello"></div>
-      </div>
-    </div>
-    <p class="aviso">TOCA EL SOBRE PARA ABRIR</p>
-  </div>
-</div>
+<!-- SOBRE -->
+<button type="button" class="sobre" id="sobre" aria-label="Abrir la invitación">
+  <span class="sobre__solapa sobre__solapa--izq"><span class="sobre__papel"></span></span>
+  <span class="sobre__solapa sobre__solapa--der"><span class="sobre__papel"></span></span>
+  <span class="sobre__solapa sobre__solapa--abajo">
+    <span class="sobre__papel"></span>
+    <span class="sobre__texto sobre__texto--pie">Tenemos una noticia…</span>
+  </span>
+  <span class="sobre__solapa sobre__solapa--arriba">
+    <span class="sobre__papel"></span>
+    <span class="sobre__texto sobre__texto--titulo">Toca el sobre para abrir</span>
+  </span>
+  <span class="sobre__sello">
+    
+     <img src="assets/img/sello.webp">
+
+    <!-- <svg viewBox="0 0 34 44" fill="none" stroke="#8d7b55" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M17 42V10M17 30q-9-1-11-9 9 0 11 9M17 23q9-1 11-9-9 0-11 9"/>
+      <circle cx="17" cy="7" r="4"/>
+    </svg> -->
+  </span>
+</button>
+
 <!-- boda-miriam-y-fabio-->
-<main>
+<main id="contenido">
     <header class="header">
     <!-- Izquierda -->
     <nav class="header-left">
@@ -709,33 +733,21 @@ FORMULARIO DE CONFIRMACIÓN -->
 
   const countdownInterval = setInterval(updateCountdown, 1000);
   updateCountdown();
-
-  const intro = document.getElementById('intro');
-  const sobre = document.getElementById('sobre');
-  let abierto = false;
-
-  function abrir() {
-    if (abierto) return;
-    abierto = true;
-    // if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    //   document.body.classList.remove('bloqueado');
-    //   intro.remove();
-    //   return;
-    // }
-    sobre.classList.add('abierto');                       // solapa + carta
-    setTimeout(() => sobre.classList.add('zoom'), 1500);  // zoom
-    setTimeout(() => intro.classList.add('fuera'), 1900); // fundido
-    setTimeout(() => {
-      document.body.classList.remove('bloqueado');
-      intro.remove();
-    }, 2800);
-  }
-
-  sobre.addEventListener('click', abrir);
-  sobre.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') abrir();
-  });
 </script>
 <script src="assets/js/enviar_formulario.js"></script>
+<script>
+  const sobre = document.getElementById('sobre');
+  const contenido = document.getElementById('contenido');
+  contenido.inert = true;                 // no se puede tabular por detrás
+
+  sobre.addEventListener('click', () => {
+    sobre.classList.add('abierto');
+    contenido.inert = false;
+    document.body.classList.remove('sobre-cerrado');
+    // cuando terminan las solapas, quitamos el sobre del DOM
+    const ultima = sobre.querySelector('.sobre__solapa--arriba');
+    ultima.addEventListener('transitionend', () => sobre.remove(), { once: true });
+  }, { once: true });
+</script>
 </body>
 </html>
