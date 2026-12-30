@@ -123,6 +123,10 @@ img {
 #summary{background-color: #FFF;}
 #summary p{font-size: 10px; font-weight: 600; margin-bottom: 0;}
 #summary span{font-size: 8px;}
+/* #summary .summary-copy {font-size: inherit;} */
+#summary .summary-copy {font-size: 26px;}
+#summary .summary-responsive,
+#summary .summary-responsive-break {display: none;}
 #btn-cta-summary{display: none;}
 .countdown-container{
     /* display: flex;
@@ -179,6 +183,7 @@ img {
 }
 
 .countdown-container .countdown-box .logo{margin-bottom: 1rem;}
+.countdown-container .countdown-box .logo img{height: 130px;}
 .countdown-container .countdown-box span{font-size: 18px; color: #8A7358; font-weight: 300; line-height: 60px; letter-spacing: 0.16px;}
 .countdown-container .countdown-box p{font-size: 21px; font-style: italic; font-weight: 300; line-height: 29px; letter-spacing: 0.16px; font-family: "Cormorant Garamond", serif; color:#2B2620}
 .countdown-container .countdown-box .countdown-title{font-size: 8px; margin-bottom: 2rem; font-weight: 300; letter-spacing: 2.59px; line-height: 12.96px; color:#8A7358; margin-top: 2rem;}
@@ -290,7 +295,7 @@ footer{background-color: #555935; padding-bottom: 3rem; padding-left: 40px; padd
 footer p{color:#F8EDE3E5; font-size: 11.5px; line-height: 17.25px; letter-spacing: 3.45px; font-weight: 500;}
 footer span{color: #F8EDE3D9; font-size: 16px; font-weight: 400; font-style: italic; line-height: 24px; letter-spacing: 0.4px; font-family: "Cormorant Garamond", serif;}
 footer img{width: 210px;}
-footer .logo img{width: 60px; padding-top: 1rem; padding-bottom: 1rem;}
+footer .logo img{width: 146px; padding-top: 3rem; padding-bottom: 2rem; }
 footer .initials{color: #FFF;  font-family: "Cinzel", serif; font-weight: 400; font-style: regular; font-size: 58px; line-height: 58px;letter-spacing: 4.64px; padding-top: 4rem; margin-bottom: 2rem;}
 
 .filigrana-olivo {
@@ -310,6 +315,81 @@ footer .initials{color: #FFF;  font-family: "Cinzel", serif; font-weight: 400; f
   .countdown-box {padding-inline: 1rem;}
   .countdown-item {padding-inline: 0.25rem;}
   .countdown-container .countdown-box .countdown-item p {letter-spacing: 0.5px;}
+}
+
+@media (max-width: 1199.98px) {
+  #summary.row {
+    width: min(98%, 860px);
+    margin-inline: auto;
+    padding: 1rem 0 0;
+    --bs-gutter-x: 0;
+    background-color: #FAF8EC;
+  }
+
+  #summary > .col-4 {
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+    align-items: center;
+    width: 100%;
+    padding: 1.5rem 0;
+    text-align: left;
+  }
+
+  #summary > .col-4:nth-child(-n+2) {
+    border-bottom: 1px solid #555935;
+  }
+
+  #summary > .col-4:nth-child(n+2) {
+    padding-block: 3rem;
+  }
+
+  #summary > .col-4 p {
+    margin: 0;
+    padding-right: 0.5rem;
+    color: #555935;
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(0.8rem, 2.8vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  #summary > .col-4 > span {
+    display: block;
+    color: #2B2620;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.25;
+  }
+
+  #summary .summary-desktop {display: none;}
+  #summary .summary-responsive,
+  #summary .summary-responsive-break {display: inline;}
+
+  #summary #btn-cta-summary {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  #summary #btn-cta-summary:hover,
+  #summary #btn-cta-summary:focus-visible {background-color: #46482a;}
+}
+
+@media (max-width: 599.98px) {
+  #summary.row {width: calc(100% - 2rem);}
 }
 
 @media (min-width: 600px) {

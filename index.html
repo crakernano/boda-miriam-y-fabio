@@ -153,22 +153,22 @@
   <div class="row" id="summary"> 
     <div class="col-4">
       <p>Fecha</p>
-      <span>Sábado, 22 de Mayo de 2027</span>
+      <span><span class="summary-copy summary-desktop">Sábado, 22 de Mayo de 2027</span><span class="summary-copy summary-responsive">Sábado, 22 Mayo 2027</span></span>
     </div>
     <div class="col-4">
       <p>Lugar</p>
-      <span>Basílica María Auxiliadora</span>
+      <span>Basílica <br class="summary-responsive-break">María Auxiliadora</span>
     </div>
     <div class="col-4">
-      <p>Confirma tu asistencia</p>
-      <span>Antes del XXX/XXX</span>
+      <p>Confirma asistencia</p>
+      <span><span class="summary-copy summary-desktop">Antes del XXX/XXX</span><span class="summary-copy summary-responsive">Antes del 2027</span></span>
     </div>
-    <!-- <div class="col-3"><button class="btn-cta" id="btn-cta-summary">Confirmar</button></div> -->
+    <a class="btn-cta" id="btn-cta-summary" href="#confirmacion">Confirmar</a>
   </div><!-- Fin de #summary -->
 
   <div class="countdown-container">
   <div class="countdown-box">
-    <div class="logo"><img src="assets/img/logo.png" alt="Logo"></div>
+    <div class="logo"><img src="assets/img/sello.png" alt="Logo"></div>
     <span>Nuestra invitación</span>
     <p>Y no se nos ocurre una forma mejor de celebrar este día que rodeados de las personas que más queremos.</p>
     <p>Nos encantará compartirlo con vosotros</p>
@@ -405,19 +405,223 @@
         <span id="count-number" >ES08 2100 2504 6102 1021 3834</span>
       </div>
     </div><!-- Fin de .detail-box -->
+<!-- FORMULARIO DE CONFIRMACIÓN -->
+ <section class="rsvp" id="confirmacion">
+    <div class="rsvp-inner">
 
-      <!-- ===== FORMULARIO DE CONFIRMACIÓN ===== -->
+      <p class="rsvp-eyebrow">Confirmación de asistencia</p>
+      <h2 class="rsvp-title">¿Nos acompañas en nuestro gran día?</h2>
+      <p class="rsvp-lead">Queremos celebrarlo contigo. Cuéntanos si vienes y así lo preparamos todo con cariño.</p>
+
+      <form class="rsvp-form" id="formulario-boda">
+
+        <!-- 1. Asistencia -->
+        <fieldset class="rsvp-bloque rsvp-bloque--linea">
+          <legend class="rsvp-pregunta">¿Nos acompañas en nuestro gran día?</legend>
+
+          <input class="rsvp-oculto" type="radio" id="asiste-si" name="asistencia" value="si" required>
+          <label class="rsvp-etiqueta" for="asiste-si">¡Claro que sí, no me lo pierdo!</label>
+
+          <input class="rsvp-oculto" type="radio" id="asiste-no" name="asistencia" value="no">
+          <label class="rsvp-etiqueta" for="asiste-no">Me encantaría, pero no podré ir</label>
+        </fieldset>
+
+        <!-- 2. Nº de invitados + invitado + acompañantes
+             IMPORTANTE: los radios #inv-1…#inv-6 deben ser los primeros hijos de .rsvp-grupo -->
+        <div class="rsvp-grupo">
+
+          <input class="rsvp-oculto" type="radio" id="inv-1" name="invitados" value="1" aria-label="1 invitado" checked>
+          <input class="rsvp-oculto" type="radio" id="inv-2" name="invitados" value="2" aria-label="2 invitados">
+          <input class="rsvp-oculto" type="radio" id="inv-3" name="invitados" value="3" aria-label="3 invitados">
+          <input class="rsvp-oculto" type="radio" id="inv-4" name="invitados" value="4" aria-label="4 invitados">
+          <input class="rsvp-oculto" type="radio" id="inv-5" name="invitados" value="5" aria-label="5 invitados">
+          <input class="rsvp-oculto" type="radio" id="inv-6" name="invitados" value="6" aria-label="6 invitados">
+
+          <!-- Selector − N + -->
+          <div class="rsvp-bloque rsvp-bloque--stepper" role="group" aria-labelledby="q-invitados">
+            <p class="rsvp-pregunta" id="q-invitados">¿Cuántos venís? (contándote a ti)</p>
+            <div class="rsvp-stepper">
+              <span class="rsvp-stepper-texto">N.º de invitados</span>
+
+              <div class="rsvp-ctrl rsvp-ctrl--1">
+                <span class="rsvp-step rsvp-step--off" aria-hidden="true">−</span>
+                <span class="rsvp-valor">1</span>
+                <label class="rsvp-step" for="inv-2"><span class="rsvp-sr-only">Añadir un invitado</span><span aria-hidden="true">+</span></label>
+              </div>
+
+              <div class="rsvp-ctrl rsvp-ctrl--2">
+                <label class="rsvp-step" for="inv-1"><span class="rsvp-sr-only">Quitar un invitado</span><span aria-hidden="true">−</span></label>
+                <span class="rsvp-valor">2</span>
+                <label class="rsvp-step" for="inv-3"><span class="rsvp-sr-only">Añadir un invitado</span><span aria-hidden="true">+</span></label>
+              </div>
+
+              <div class="rsvp-ctrl rsvp-ctrl--3">
+                <label class="rsvp-step" for="inv-2"><span class="rsvp-sr-only">Quitar un invitado</span><span aria-hidden="true">−</span></label>
+                <span class="rsvp-valor">3</span>
+                <label class="rsvp-step" for="inv-4"><span class="rsvp-sr-only">Añadir un invitado</span><span aria-hidden="true">+</span></label>
+              </div>
+
+              <div class="rsvp-ctrl rsvp-ctrl--4">
+                <label class="rsvp-step" for="inv-3"><span class="rsvp-sr-only">Quitar un invitado</span><span aria-hidden="true">−</span></label>
+                <span class="rsvp-valor">4</span>
+                <label class="rsvp-step" for="inv-5"><span class="rsvp-sr-only">Añadir un invitado</span><span aria-hidden="true">+</span></label>
+              </div>
+
+              <div class="rsvp-ctrl rsvp-ctrl--5">
+                <label class="rsvp-step" for="inv-4"><span class="rsvp-sr-only">Quitar un invitado</span><span aria-hidden="true">−</span></label>
+                <span class="rsvp-valor">5</span>
+                <label class="rsvp-step" for="inv-6"><span class="rsvp-sr-only">Añadir un invitado</span><span aria-hidden="true">+</span></label>
+              </div>
+
+              <div class="rsvp-ctrl rsvp-ctrl--6">
+                <label class="rsvp-step" for="inv-5"><span class="rsvp-sr-only">Quitar un invitado</span><span aria-hidden="true">−</span></label>
+                <span class="rsvp-valor">6</span>
+                <span class="rsvp-step rsvp-step--off" aria-hidden="true">+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Invitado/a -->
+          <fieldset class="rsvp-bloque" id="invitado-fields">
+            <legend class="rsvp-seccion">Invitado/a</legend>
+
+            <div class="rsvp-campo" id="invitado_nombre_section">
+              <label class="rsvp-label" for="inv-nombre">¿Cómo te llamas?</label>
+              <input class="rsvp-control" type="text" id="inv-nombre" name="invitado_nombre"
+                     placeholder="Tu nombre completo" autocomplete="name" required>
+            </div>
+
+            <input class="rsvp-oculto rsvp-toggle" type="checkbox" id="inv-alergia" name="invitado_alergia" value="1">
+            <label class="rsvp-etiqueta" for="inv-alergia">Alergia o intolerancia</label>
+
+            <div class="rsvp-condicional">
+              <label class="rsvp-label" for="inv-alergia-detalle">Indica cuáles o intolerancia</label>
+              <input class="rsvp-control" type="text" id="inv-alergia-detalle" name="invitado_alergia_detalle"
+                     placeholder="Ej: alergia a los frutos secos">
+            </div>
+          </fieldset>
+
+          <!-- Acompañantes (se muestran según el nº de invitados) -->
+          <div class="rsvp-acompanantes">
+
+            <fieldset class="rsvp-bloque rsvp-acomp rsvp-acomp--1">
+              <legend class="rsvp-seccion">Acompañante 1</legend>
+              <div class="rsvp-campo">
+                <label class="rsvp-label" for="a1-nombre">Nombre y apellido</label>
+                <input class="rsvp-control" type="text" id="a1-nombre" name="acompanante_1_nombre" placeholder="Nombre completo" autocomplete="off">
+              </div>
+              <input class="rsvp-oculto" type="checkbox" id="a1-menor" name="acompanante_1_menor" value="1">
+              <label class="rsvp-etiqueta" for="a1-menor">Menor de 14 años</label>
+              <input class="rsvp-oculto rsvp-toggle" type="checkbox" id="a1-alergia" name="acompanante_1_alergia" value="1">
+              <label class="rsvp-etiqueta" for="a1-alergia">Alergia o intolerancia</label>
+              <div class="rsvp-condicional">
+                <label class="rsvp-label" for="a1-alergia-detalle">Indica cuáles o intolerancia</label>
+                <input class="rsvp-control" type="text" id="a1-alergia-detalle" name="acompanante_1_alergia_detalle" placeholder="Ej: alergia a los frutos secos">
+              </div>
+            </fieldset>
+
+            <fieldset class="rsvp-bloque rsvp-acomp rsvp-acomp--2">
+              <legend class="rsvp-seccion">Acompañante 2</legend>
+              <div class="rsvp-campo">
+                <label class="rsvp-label" for="a2-nombre">Nombre y apellido</label>
+                <input class="rsvp-control" type="text" id="a2-nombre" name="acompanante_2_nombre" placeholder="Nombre completo" autocomplete="off">
+              </div>
+              <input class="rsvp-oculto" type="checkbox" id="a2-menor" name="acompanante_2_menor" value="1">
+              <label class="rsvp-etiqueta" for="a2-menor">Menor de 14 años</label>
+              <input class="rsvp-oculto rsvp-toggle" type="checkbox" id="a2-alergia" name="acompanante_2_alergia" value="1">
+              <label class="rsvp-etiqueta" for="a2-alergia">Alergia o intolerancia</label>
+              <div class="rsvp-condicional">
+                <label class="rsvp-label" for="a2-alergia-detalle">Indica cuáles o intolerancia</label>
+                <input class="rsvp-control" type="text" id="a2-alergia-detalle" name="acompanante_2_alergia_detalle" placeholder="Ej: alergia a los frutos secos">
+              </div>
+            </fieldset>
+
+            <fieldset class="rsvp-bloque rsvp-acomp rsvp-acomp--3">
+              <legend class="rsvp-seccion">Acompañante 3</legend>
+              <div class="rsvp-campo">
+                <label class="rsvp-label" for="a3-nombre">Nombre y apellido</label>
+                <input class="rsvp-control" type="text" id="a3-nombre" name="acompanante_3_nombre" placeholder="Nombre completo" autocomplete="off">
+              </div>
+              <input class="rsvp-oculto" type="checkbox" id="a3-menor" name="acompanante_3_menor" value="1">
+              <label class="rsvp-etiqueta" for="a3-menor">Menor de 14 años</label>
+              <input class="rsvp-oculto rsvp-toggle" type="checkbox" id="a3-alergia" name="acompanante_3_alergia" value="1">
+              <label class="rsvp-etiqueta" for="a3-alergia">Alergia o intolerancia</label>
+              <div class="rsvp-condicional">
+                <label class="rsvp-label" for="a3-alergia-detalle">Indica cuáles o intolerancia</label>
+                <input class="rsvp-control" type="text" id="a3-alergia-detalle" name="acompanante_3_alergia_detalle" placeholder="Ej: alergia a los frutos secos">
+              </div>
+            </fieldset>
+
+            <fieldset class="rsvp-bloque rsvp-acomp rsvp-acomp--4">
+              <legend class="rsvp-seccion">Acompañante 4</legend>
+              <div class="rsvp-campo">
+                <label class="rsvp-label" for="a4-nombre">Nombre y apellido</label>
+                <input class="rsvp-control" type="text" id="a4-nombre" name="acompanante_4_nombre" placeholder="Nombre completo" autocomplete="off">
+              </div>
+              <input class="rsvp-oculto" type="checkbox" id="a4-menor" name="acompanante_4_menor" value="1">
+              <label class="rsvp-etiqueta" for="a4-menor">Menor de 14 años</label>
+              <input class="rsvp-oculto rsvp-toggle" type="checkbox" id="a4-alergia" name="acompanante_4_alergia" value="1">
+              <label class="rsvp-etiqueta" for="a4-alergia">Alergia o intolerancia</label>
+              <div class="rsvp-condicional">
+                <label class="rsvp-label" for="a4-alergia-detalle">Indica cuáles o intolerancia</label>
+                <input class="rsvp-control" type="text" id="a4-alergia-detalle" name="acompanante_4_alergia_detalle" placeholder="Ej: alergia a los frutos secos">
+              </div>
+            </fieldset>
+
+            <fieldset class="rsvp-bloque rsvp-acomp rsvp-acomp--5">
+              <legend class="rsvp-seccion">Acompañante 5</legend>
+              <div class="rsvp-campo">
+                <label class="rsvp-label" for="a5-nombre">Nombre y apellido</label>
+                <input class="rsvp-control" type="text" id="a5-nombre" name="acompanante_5_nombre" placeholder="Nombre completo" autocomplete="off">
+              </div>
+              <input class="rsvp-oculto" type="checkbox" id="a5-menor" name="acompanante_5_menor" value="1">
+              <label class="rsvp-etiqueta" for="a5-menor">Menor de 14 años</label>
+              <input class="rsvp-oculto rsvp-toggle" type="checkbox" id="a5-alergia" name="acompanante_5_alergia" value="1">
+              <label class="rsvp-etiqueta" for="a5-alergia">Alergia o intolerancia</label>
+              <div class="rsvp-condicional">
+                <label class="rsvp-label" for="a5-alergia-detalle">Indica cuáles o intolerancia</label>
+                <input class="rsvp-control" type="text" id="a5-alergia-detalle" name="acompanante_5_alergia_detalle" placeholder="Ej: alergia a los frutos secos">
+              </div>
+            </fieldset>
+
+          </div>
+        </div>
+
+        <!-- 3. Autobús -->
+        <fieldset class="rsvp-bloque">
+          <legend class="rsvp-pregunta">¿Te apuntas al autobús?</legend>
+          <div class="rsvp-opciones-2col">
+            <input class="rsvp-oculto" type="radio" id="bus-ida-vuelta" name="autobus" value="ida_vuelta" required>
+            <label class="rsvp-etiqueta" for="bus-ida-vuelta">Ida y vuelta</label>
+
+            <input class="rsvp-oculto" type="radio" id="bus-ida" name="autobus" value="solo_ida">
+            <label class="rsvp-etiqueta" for="bus-ida">Solo ida</label>
+
+            <input class="rsvp-oculto" type="radio" id="bus-vuelta" name="autobus" value="solo_vuelta">
+            <label class="rsvp-etiqueta" for="bus-vuelta">Solo vuelta</label>
+
+            <input class="rsvp-oculto" type="radio" id="bus-no" name="autobus" value="no">
+            <label class="rsvp-etiqueta" for="bus-no">No lo necesito</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="rsvp-btn">Confirmar</button>
+
+      </form>
+    </div>
+  </section>
+<!-- FIN FORMULARIO DE CONFIRMACIÓN -->
+<!-- ===== FORMULARIO DE CONFIRMACIÓN
   <section class="rsvp" id="confirmacion">
     <div class="container">
       <div class="row g-4 g-lg-5 align-items-center">
 
-        <!-- Formulario -->
+
         <div class="col-12 col-lg-6" id="form-content">
           <p class="rsvp-eyebrow">Confirmación de asistencia</p>
           <h2 class="rsvp-title">¿Nos acompañas en nuestro gran día?</h2>
           <p class="rsvp-lead">Por favor, confirma tu asistencia antes del</p>
 
-          <!-- Cambia action/method por tu backend o servicio de formularios -->
           <form action="#" method="post" novalidate>
             <div class="row gx-4 gy-4">
 
@@ -466,12 +670,12 @@
       </div>
     </div>
   </section>
-  <!-- FORMULARIO DE CONFIRMACIÓN -->
+FORMULARIO DE CONFIRMACIÓN -->
 
 
     <footer>
-      <!-- <div class="logo"><img src="assets/img/logo_footer.png" alt="Logo"></div> -->
-      <div class="initials">M&F</div>
+      <div class="logo"><img src="assets/img/sello_blanco.png" alt="Logo"></div>
+      <!-- <div class="initials">M&F</div> -->
       <p>22 MAYO 2027 · MADRID</p>
       <span>Con todo nuestro cariño, para quienes hacen nuestra vida más bonita.</span>
     </footer>
@@ -532,5 +736,6 @@
     if (e.key === 'Enter' || e.key === ' ') abrir();
   });
 </script>
+<script src="assets/js/enviar_formulario.js"></script>
 </body>
 </html>

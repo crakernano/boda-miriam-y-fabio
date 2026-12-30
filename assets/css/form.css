@@ -1,78 +1,109 @@
 /* ==========================================================
-   FORMULARIO DE CONFIRMACIÓN - mobile first
-   Requiere Bootstrap 5 (grid: container, row, col-*)
+   FORMULARIO DE CONFIRMACIÓN (versión 2) - mobile first
+   Solo HTML + CSS: sin JavaScript y sin Bootstrap.
+
+   El selector "− 2 +" y los bloques de acompañantes funcionan
+   con radios ocultos + labels (técnica del "checkbox hack"):
+   al elegir un nº de invitados, CSS muestra/oculta los bloques.
    ========================================================== */
 
 :root {
-  --rsvp-bg: #eceee6;          /* fondo de la sección */
-  --rsvp-text: #2b2b2b;        /* títulos y etiquetas */
-  --rsvp-muted: #8a8a6a;       /* placeholders y eyebrow */
-  --rsvp-line: #b9b9a3;        /* línea inferior de los campos */
-  --rsvp-line-focus: #5a5d36;  /* línea al enfocar */
-  --rsvp-accent: #5a5d36;      /* botón */
+  --rsvp-bg: #eceee6;
+  --rsvp-text: #2b2b2b;
+  --rsvp-muted: #8a8a6a;
+  --rsvp-eyebrow: #a39a6f;
+  --rsvp-line: #b9b9a3;
+  --rsvp-accent: #5a5d36;
   --rsvp-accent-hover: #46482a;
 }
 
 .rsvp {
   background: var(--rsvp-bg);
-  padding: 3rem 0 0 0;
+  padding: 2.5rem 1.25rem 3rem;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--rsvp-text);
 }
-#form-content{
-  padding-left: 2rem;
-  padding-right: 2rem;
+
+.rsvp *,
+.rsvp *::before,
+.rsvp *::after { box-sizing: border-box; }
+
+.rsvp-inner {
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 /* ---------- Cabecera ---------- */
 .rsvp-eyebrow {
-  /*margin: 0 0 0.75rem;*/
-  font-family: "Cinzel", Georgia, serif;
-  font-size: 9.6px;
-  font-weight: 300;  
-  line-height: 14.4px;
-  letter-spacing: 2.69px;
+  margin: 0 0 0.75rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #8A7358;
-  text-align: start;
+  color: var(--rsvp-eyebrow);
 }
 
 .rsvp-title {
-  /*margin: 0 0 1.5rem;*/
-  font-family: "Cinzel", Georgia, serif;
-  font-weight: 500;
-  font-size: 38px;
-  line-height: 46px;
-  letter-spacing: -1.68px;
-  text-transform: uppercase;
-  color: #2B2620;
-  text-align: start;
+  margin: 0 0 1.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  font-variant: small-caps;
+  color: var(--rsvp-text);
 }
 
 .rsvp-lead {
-  /*margin: 0 0 1.75rem;*/
-  font-family: "Montserrat", system-ui, sans-serif;
-  font-size: 15.2px;
-  line-height: 22.8px;
-  letter-spacing: 0;
-  font-weight: 400;
-  color: #2B2620;
-  text-align: start;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin: 0 0 2rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
-/* ---------- Campos ---------- */
+/* ---------- Bloques ---------- */
+.rsvp-grupo { position: relative; }
+
+.rsvp-bloque {
+  position: relative;
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.rsvp-bloque--linea {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rsvp-line);
+}
+
+/* Títulos de sección ("Invitado/a", "Acompañante 1") */
+.rsvp-seccion {
+  float: none;
+  width: 100%;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  font-variant: small-caps;
+}
+
+/* Preguntas y etiquetas de campo */
+.rsvp-pregunta,
 .rsvp-label {
   display: block;
-  margin-bottom: 0.15rem;
-  font-family: "Montserrat", system-ui, sans-serif;
+  float: none;
+  width: 100%;
+  margin: 0 0 0.35rem;
+  padding: 0;
   font-weight: 600;
-  font-style: semiBold;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.3px;
-  color: #111827;
-  text-align: start;
+  font-size: 0.72rem;
+  line-height: 1.4;
 }
+
+/* ---------- Campos de texto ---------- */
+.rsvp-campo { margin-bottom: 1.1rem; }
 
 .rsvp-control {
   display: block;
@@ -82,8 +113,8 @@
   border-bottom: 1px solid var(--rsvp-line);
   border-radius: 0;
   background: transparent;
-  font-family: "Montserrat", system-ui, sans-serif;
-  font-size: 1rem;            /* 16px: evita el zoom automático de iOS */
+  font-family: inherit;
+  font-size: 1rem;           /* 16px: evita el zoom automático de iOS */
   font-weight: 300;
   color: var(--rsvp-text);
   transition: border-color 0.2s ease;
@@ -91,47 +122,185 @@
   appearance: none;
 }
 
-.rsvp-control::placeholder {
-  color: #8A7358;
-  opacity: 1;
-  font-weight: 300;
-  font-style: light;
-  font-size: 16px;
-  line-height: 100%;
-  letter-spacing: 0px;
-}
+.rsvp-control::placeholder { color: var(--rsvp-muted); opacity: 1; }
 
 .rsvp-control:focus {
   outline: none;
-  border-bottom-color: var(--rsvp-line-focus);
-  box-shadow: 0 1px 0 0 var(--rsvp-line-focus);
+  border-bottom-color: var(--rsvp-accent);
+  box-shadow: 0 1px 0 0 var(--rsvp-accent);
 }
 
-textarea.rsvp-control {
-  resize: vertical;
-  min-height: 4.5rem;
-}
-
-/* Quita las flechas de los input number */
-.rsvp-control[type="number"] { -moz-appearance: textfield; }
-.rsvp-control[type="number"]::-webkit-outer-spin-button,
-.rsvp-control[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
+/* ---------- Radios y casillas personalizados ---------- */
+/* Inputs reales: invisibles pero accesibles con teclado */
+.rsvp-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-etiqueta {
+  position: relative;
+  display: block;
+  padding: 0.55rem 0 0.55rem 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rsvp-etiqueta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: -0.475rem;
+  border: 1.5px solid var(--rsvp-accent);
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.rsvp-oculto:checked + .rsvp-etiqueta::before {
+  background: var(--rsvp-accent);
+  box-shadow: inset 0 0 0 2.5px var(--rsvp-bg);
+}
+
+.rsvp-oculto:focus-visible + .rsvp-etiqueta::before {
+  outline: 2px solid var(--rsvp-accent);
+  outline-offset: 2px;
+}
+
+/* Opciones en 2 columnas (autobús) */
+.rsvp-opciones-2col {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1rem;
+}
+
+/* Campo que aparece al marcar "Alergia o intolerancia" */
+.rsvp-condicional {
+  display: none;
+  margin-top: 0.75rem;
+}
+.rsvp-toggle:checked ~ .rsvp-condicional { display: block; }
+
+/* Al declinar, se conservan las leyendas y el nombre del invitado. */
+.rsvp-form--no-asiste .rsvp-grupo > .rsvp-bloque--stepper {
+  display: none;
+}
+
+.rsvp-form--no-asiste #invitado-fields > :not(legend):not(#invitado_nombre_section),
+.rsvp-form--no-asiste .rsvp-acompanantes,
+.rsvp-form--no-asiste > fieldset:last-of-type {
+  display: none;
+}
+
+/* ---------- Selector de invitados  − 2 + ---------- */
+.rsvp-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--rsvp-line);
+}
+
+.rsvp-stepper-texto {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--rsvp-muted);
+}
+
+/* Solo se muestra el control del valor elegido */
+.rsvp-ctrl {
+  display: none;
+  align-items: center;
+}
+
+#inv-1:checked ~ .rsvp-bloque--stepper .rsvp-ctrl--1,
+#inv-2:checked ~ .rsvp-bloque--stepper .rsvp-ctrl--2,
+#inv-3:checked ~ .rsvp-bloque--stepper .rsvp-ctrl--3,
+#inv-4:checked ~ .rsvp-bloque--stepper .rsvp-ctrl--4,
+#inv-5:checked ~ .rsvp-bloque--stepper .rsvp-ctrl--5,
+#inv-6:checked ~ .rsvp-bloque--stepper .rsvp-ctrl--6 {
+  display: flex;
+}
+
+.rsvp-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;   /* zona táctil cómoda */
+  min-height: 2.75rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--rsvp-accent);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rsvp-step--off {
+  color: var(--rsvp-line);
+  cursor: default;
+}
+
+.rsvp-valor {
+  min-width: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* Foco de teclado sobre el selector */
+.rsvp-grupo > .rsvp-oculto:focus-visible ~ .rsvp-bloque--stepper .rsvp-stepper {
+  outline: 2px solid var(--rsvp-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Bloques de acompañantes ---------- */
+.rsvp-acomp { display: none; }
+
+/* Acompañante 1: a partir de 2 invitados */
+#inv-2:checked ~ .rsvp-acompanantes .rsvp-acomp--1,
+#inv-3:checked ~ .rsvp-acompanantes .rsvp-acomp--1,
+#inv-4:checked ~ .rsvp-acompanantes .rsvp-acomp--1,
+#inv-5:checked ~ .rsvp-acompanantes .rsvp-acomp--1,
+#inv-6:checked ~ .rsvp-acompanantes .rsvp-acomp--1,
+/* Acompañante 2: a partir de 3 */
+#inv-3:checked ~ .rsvp-acompanantes .rsvp-acomp--2,
+#inv-4:checked ~ .rsvp-acompanantes .rsvp-acomp--2,
+#inv-5:checked ~ .rsvp-acompanantes .rsvp-acomp--2,
+#inv-6:checked ~ .rsvp-acompanantes .rsvp-acomp--2,
+/* Acompañante 3: a partir de 4 */
+#inv-4:checked ~ .rsvp-acompanantes .rsvp-acomp--3,
+#inv-5:checked ~ .rsvp-acompanantes .rsvp-acomp--3,
+#inv-6:checked ~ .rsvp-acompanantes .rsvp-acomp--3,
+/* Acompañante 4: a partir de 5 */
+#inv-5:checked ~ .rsvp-acompanantes .rsvp-acomp--4,
+#inv-6:checked ~ .rsvp-acompanantes .rsvp-acomp--4,
+/* Acompañante 5: con 6 */
+#inv-6:checked ~ .rsvp-acompanantes .rsvp-acomp--5 {
+  display: block;
 }
 
 /* ---------- Botón ---------- */
 .rsvp-btn {
-  display: inline-block;
+  display: block;
+  width: 100%;
   margin-top: 0.5rem;
-  padding: 0.8rem 2rem;
+  padding: 0.95rem 1.5rem;
   border: 0;
   border-radius: 999px;
   background: var(--rsvp-accent);
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: inherit;
   font-weight: 600;
   font-size: 0.7rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: #fff;
   cursor: pointer;
@@ -140,35 +309,25 @@ textarea.rsvp-control {
 
 .rsvp-btn:hover,
 .rsvp-btn:focus-visible { background: var(--rsvp-accent-hover); }
+.rsvp-btn:focus-visible { outline: 2px solid var(--rsvp-accent); outline-offset: 3px; }
 
-.rsvp-btn:focus-visible {
-  outline: 2px solid var(--rsvp-accent);
-  outline-offset: 3px;
+/* Texto solo para lectores de pantalla */
+.rsvp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-#form-img-box{
-  padding: 0;
-}
-
-/* En móvil el botón ocupa todo el ancho (más fácil de pulsar) */
-@media (max-width: 575.98px) {
-  .rsvp-btn { width: 100%; }
-}
-
-/* ---------- Foto ---------- */
-.rsvp-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-/* ---------- Escritorio ---------- */
-@media (min-width: 992px) {
-  .rsvp { padding: 5rem 0; }
+/* ---------- Tablet / escritorio ---------- */
+@media (min-width: 768px) {
+  .rsvp { padding: 4rem 1.5rem 5rem; }
+  .rsvp-inner { max-width: 560px; }
   .rsvp-eyebrow { font-size: 0.7rem; }
   .rsvp-lead { font-size: 0.95rem; }
-  .rsvp-label { font-size: 0.78rem; }
-  .rsvp-photo { aspect-ratio: 3 / 4; }
+  .rsvp-pregunta, .rsvp-label { font-size: 0.78rem; }
+  .rsvp-etiqueta { font-size: 0.875rem; }
+  .rsvp-btn { max-width: 320px; margin-left: auto; margin-right: auto; }
 }
