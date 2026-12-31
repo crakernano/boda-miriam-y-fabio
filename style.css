@@ -85,20 +85,8 @@ img {
 
 .btn-cta {
   display: inline-block;
-  font-family: 'Montserrat', serif;    
-  background-color: #545934;
-  font-size: 11px;
-  color: white;
-  border: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 30px;
-  font-weight: 600;
-  cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.2s;
 }
-
-.btn-cta:hover {background-color: #2563eb;}
 
 .cabecera {
     font-family: 'Montserrat', serif;    
@@ -376,16 +364,8 @@ footer .initials{color: #FFF;  font-family: "Cinzel", serif; font-weight: 400; f
     width: 100%;
     margin-top: 3rem;
     margin-bottom: 3rem;
-    padding: 1.1rem;
-    border-radius: 999px;
-    font-size: 1rem;
-    letter-spacing: 0.25em;
     text-align: center;
-    text-transform: uppercase;
   }
-
-  #summary #btn-cta-summary:hover,
-  #summary #btn-cta-summary:focus-visible {background-color: #46482a;}
 }
 
 @media (max-width: 599.98px) {

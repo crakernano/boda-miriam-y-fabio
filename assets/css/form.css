@@ -308,16 +308,14 @@
   display: block;
 }
 
-/* ---------- Botón ---------- */
-.rsvp-btn {
-  display: block;
-  width: 100%;
-  margin-top: 0.5rem;
+/* ---------- Botones de confirmación ---------- */
+.rsvp-btn,
+.btn-cta {
+  font-family: "Montserrat", system-ui, sans-serif;
   padding: 0.95rem 1.5rem;
   border: 0;
   border-radius: 999px;
   background: var(--rsvp-accent);
-  font-family: inherit;
   font-weight: 600;
   font-size: 0.7rem;
   letter-spacing: 0.25em;
@@ -326,10 +324,20 @@
   cursor: pointer;
   transition: background 0.2s ease;
 }
+.header-right a.btn-cta{padding: 0.5rem .5rem;}
+.rsvp-btn {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+}
 
 .rsvp-btn:hover,
-.rsvp-btn:focus-visible { background: var(--rsvp-accent-hover); }
+.rsvp-btn:focus-visible,
+.btn-cta:hover,
+.btn-cta:focus-visible { background: var(--rsvp-accent-hover); }
+
 .rsvp-btn:focus-visible { outline: 2px solid var(--rsvp-accent); outline-offset: 3px; }
+.btn-cta:focus-visible { outline: 2px solid var(--rsvp-accent); outline-offset: 3px; }
 
 /* Texto solo para lectores de pantalla */
 .rsvp-sr-only {
