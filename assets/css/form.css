@@ -204,6 +204,11 @@
 }
 .rsvp-toggle:checked ~ .rsvp-condicional { display: block; }
 
+/* Antes de responder, solo se muestra la pregunta de asistencia. */
+.rsvp-form--sin-respuesta > :not(.rsvp-bloque--linea) {
+  display: none;
+}
+
 /* Al declinar, se conservan las leyendas y el nombre del invitado. */
 .rsvp-form--no-asiste .rsvp-grupo > .rsvp-bloque--stepper {
   display: none;

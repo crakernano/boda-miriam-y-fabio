@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   const actualizarEstadoAsistencia = () => {
+    const sinRespuesta = !asistenciaSi.checked && !asistenciaNo.checked;
     const declina = asistenciaNo.checked;
+    form.classList.toggle("rsvp-form--sin-respuesta", sinRespuesta);
     form.classList.toggle("rsvp-form--no-asiste", declina);
 
     campos.forEach((campo) => {
