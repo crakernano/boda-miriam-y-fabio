@@ -37,7 +37,7 @@
   margin: 0 0 2.5rem;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: 12rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--dia-muted);
@@ -61,7 +61,7 @@
   height: auto;
   margin: 0 auto 0.75rem;
 }
-
+#basilica-icono{height: 137px; width: auto;}
 .dia-hora {
   margin: 0 0 0.6rem;
   font-family: "Montserrat", system-ui, sans-serif;
