@@ -37,7 +37,7 @@
 .rsvp-eyebrow {
   margin: 0 0 0.75rem;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 12px;
+  font-size: 0.65rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--rsvp-eyebrow);
